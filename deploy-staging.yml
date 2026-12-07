@@ -1,0 +1,28 @@
+---
+- name: Deploy BookMyShow to EKS Staging
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+
+  tasks:
+    - name: Create staging namespace
+      kubernetes.core.k8s:
+        name: staging
+        api_version: v1
+        kind: Namespace
+        state: present
+
+    - name: Deploy BookMyShow application
+      kubernetes.core.k8s:
+        state: present
+        namespace: staging
+        src: "{{ playbook_dir }}/deployment.yml"
+
+    - name: Create BookMyShow service
+      kubernetes.core.k8s:
+        state: present
+        namespace: staging
+        src: "{{ playbook_dir }}/service.yml"

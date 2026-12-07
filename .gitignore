@@ -1,0 +1,10 @@
+node_modules/
+build/
+.env
+.env.*
+*.pem
+*.key
+*.backup
+*.log
+.kube/
+.aws/
